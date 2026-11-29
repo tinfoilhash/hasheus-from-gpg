@@ -162,6 +162,34 @@ last_run_dir() {
     "$(git -C "$origin_dir" rev-parse main)" ]
 }
 
+@test 'retries fetching origin until the network is back' {
+  mv "$origin_dir" "$origin_dir.away"
+  (sleep 2 && mv "$origin_dir.away" "$origin_dir") &
+
+  run_scheduled
+
+  [ "$status" -eq 0 ]
+  [ -f "$FAKE_AI_LOG" ]
+}
+
+@test 'exits when it cannot fetch origin in SCHEDULED_RUN_FETCH_WAIT_SECONDS' {
+  mv "$origin_dir" "$origin_dir.away"
+
+  SCHEDULED_RUN_FETCH_WAIT_SECONDS=5 run_scheduled
+
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"couldn't fetch origin in 5 seconds, exiting"* ]]
+  [ ! -f "$FAKE_AI_LOG" ]
+}
+
+@test 'refuses a fetch wait that is not a whole number of seconds' {
+  SCHEDULED_RUN_FETCH_WAIT_SECONDS=1.5 run_scheduled
+
+  [ "$status" -eq 1 ]
+  [[ "$output" == *'SCHEDULED_RUN_FETCH_WAIT_SECONDS must be a whole number'* ]]
+  [ ! -f "$FAKE_AI_LOG" ]
+}
+
 @test 'runs AI_COMMAND with the prompt, without the secret key, as a dry run' {
   AI_COMMAND='ai --model test-model' run_scheduled
 
