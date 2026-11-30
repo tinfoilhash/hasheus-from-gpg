@@ -7,6 +7,7 @@
 
 ai_command="${AI_COMMAND:-claude -p --dangerously-skip-permissions}"
 ai_timeout_seconds="${AI_TIMEOUT_SECONDS:-3600}"
+fetch_wait_seconds="${SCHEDULED_RUN_FETCH_WAIT_SECONDS:-120}"
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hasheus-from-gpg"
 log_root="${SCHEDULED_RUN_LOG_DIR:-$state_dir/logs}"
 keep_days="${SCHEDULED_RUN_KEEP_DAYS:-30}"
@@ -88,10 +89,27 @@ clean_up() {
   rm -rf "$log_root/.lock"
 }
 
+# a run missed while the computer was asleep starts as soon as it wakes, often
+# before the network is back, so this retries until the fetch works.
+fetch_origin() {
+  local deadline=$((SECONDS + fetch_wait_seconds))
+  local error
+  until error=$(git fetch -q origin 2>&1); do
+    local remaining=$((deadline - SECONDS))
+    if [ "$remaining" -le 0 ]; then
+      echo "$error"
+      echo "couldn't fetch origin in $fetch_wait_seconds seconds, exiting"
+      exit 1
+    fi
+
+    sleep $((remaining < 5 ? remaining : 5))
+  done
+}
+
 # resets to origin's main, undoing anything the last run's ai left behind, then
 # runs that version of this script.
 update_clone() {
-  git fetch -q origin || exit 1
+  fetch_origin
   git checkout -q -f main || exit 1
   git reset -q --hard origin/main || exit 1
   git clean -q -fd || exit 1
@@ -328,6 +346,12 @@ main() {
 
   if [[ ! "$ai_timeout_seconds" =~ ^[1-9][0-9]*$ ]]; then
     echo "AI_TIMEOUT_SECONDS must be a whole number of seconds, exiting"
+    exit 1
+  fi
+
+  if [[ ! "$fetch_wait_seconds" =~ ^[0-9]+$ ]]; then
+    echo 'SCHEDULED_RUN_FETCH_WAIT_SECONDS must be a whole number of seconds,'
+    echo 'exiting'
     exit 1
   fi
 
