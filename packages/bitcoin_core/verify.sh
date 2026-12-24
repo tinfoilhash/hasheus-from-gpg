@@ -39,6 +39,7 @@ key_fingerprints=(
   'A01783C082652969B9C492B5F9C5154E44D75DF8' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/maflcko.gpg
   '5B286407E1EA6FE01CF9AF48BF131C2D0536F8AC' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/marcofleon.gpg
   'AC5DDD2ED0068633D2223CFFD5DBABC9625AB5BE' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/nkatha23.gpg
+  'E519F4CDB3A64428A0B805BD9F586DD4AB0C6B7F' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/nullfail.gpg
   'E61773CD6E01040E2F1BD78CE7E2984B6289C93A' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/pinheadmz.gpg
   '2F78ACF677029767C8736F13747A7AE2FB0FD25B' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/satsie.gpg
   'A8FC55F3B04BA3146F3492E79303B33A305224CB' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/sedited.gpg
