@@ -12,6 +12,7 @@ echo '--- verifying lightning node connect'
 package_name='lightning_node_connect'
 repo='lightninglabs/lightning-node-connect'
 key_fingerprints=(
+  '1ACF004B4858DB200F43E57315CBADFE29F2017B' # https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/GustavoStingelin.asc
   'C20A78516A0944900EBFCA29961CC8259AE675D4' # https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/ViktorT-11.asc
   '9FC6B0BFD597A94DBF09708280E5375C094198D8' # https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/bhandras.asc
   'BCEE34B0F9CD832214CE53005EA98470361ACB4F' # https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/boris.asc
