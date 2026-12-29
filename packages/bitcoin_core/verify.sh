@@ -17,7 +17,7 @@ source_state "$package_name"
 key_fingerprints=(
   '982A193E3CE0EED535E09023188CBB2648416AD5' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/0xb10c.gpg
   '152812300785C96444D3334D17565732E08E5E41' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/achow101.gpg
-  '0AD83877C1F0CD1EE9BD660AD7CC770B81FD22A8' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/benthecarman.gpg
+  '6AF8050D094A3098C8F2CEDC0DA4A2F7E15D50B0' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/benthecarman.gpg
   'C060A6635913D98A3587D7DB1C2491FFEB0EF770' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/cfields.gpg
   '101598DC823C1B5F9A6624ABA5E0907A0380E6C3' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/CoinForensics.gpg
   'D06C7DB566A0CA42271BB74EBB6735D6BF9E8E58' # https://raw.githubusercontent.com/bitcoin-core/guix.sigs/refs/heads/main/builder-keys/danielabrozzoni.gpg
