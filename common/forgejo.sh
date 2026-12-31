@@ -1,11 +1,16 @@
 # shellcheck shell=bash
 source "${BASH_SOURCE%/*}/releases.sh"
 
+# codeberg refuses api requests that have curl's default user agent.
+fetch_from_forgejo_api() {
+  curl -fsSL --max-time 60 --user-agent 'release-checker' "$1"
+}
+
 list_releases() {
   local repo="$1"
   local origin="${forgejo_url:?forgejo_url is not set}"
   local releases
-  releases=$(curl -fsSL --max-time 60 \
+  releases=$(fetch_from_forgejo_api \
     "$origin/api/v1/repos/$repo/releases?limit=$limit") || return 1
   jaq '[.[] | select(.draft != true) | {
     tagName: .tag_name, publishedAt: (.published_at | fromdate | todate)
@@ -18,7 +23,7 @@ list_release_assets() {
   local tag="$2"
   local encoded_tag release
   encoded_tag=$(jaq -rn --arg tag "$tag" '$tag | @uri') || return 1
-  release=$(curl -fsSL --max-time 60 \
+  release=$(fetch_from_forgejo_api \
     "$origin/api/v1/repos/$repo/releases/tags/$encoded_tag") || return 1
 
   local prefix
