@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 
 # serves https://<host>/<path> from $FAKE_CURL_ROOT/<host>/<path> (index.html
-# for a path ending in /), failing like `curl -f` when it's missing.
+# for a path ending in /), failing like `curl -f` when it's missing. codeberg's
+# api refuses curl's default user agent, so a request to it has to set one.
 
 url=''
 output_filename=''
 head_only=false
 write_status=false
 proxy=''
+user_agent=''
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -21,6 +23,10 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     --noproxy) shift ;;
+    --user-agent)
+      user_agent="$2"
+      shift
+      ;;
     -o)
       output_filename="$2"
       shift
@@ -43,6 +49,11 @@ fi
 
 if [ -n "${FAKE_CURL_REQUEST_LOG:-}" ]; then
   echo "$url" >> "$FAKE_CURL_REQUEST_LOG"
+fi
+
+if [[ "$url" == https://codeberg.org/api/* ]] && [ -z "$user_agent" ]; then
+  echo "curl: (22) The requested URL returned error: 403" >&2
+  exit 22
 fi
 
 if [ "$write_status" = true ]; then
