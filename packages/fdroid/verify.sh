@@ -17,8 +17,10 @@ key_fingerprints=(
 
 fdroid_versions() {
   local index
-  index=$(curl -fsSL --compressed --max-time 60 "$repo/index-v2.json") \
-    || return 1
+  # the index is over 25 mb, so abort stalled transfers instead of capping the
+  # total time.
+  index=$(curl -fsSL --compressed --connect-timeout 30 --speed-limit 1024 \
+    --speed-time 60 "$repo/index-v2.json") || return 1
   jaq '[.packages["org.fdroid.fdroid"].versions[] | if
     (.file.name | test("^/org[.]fdroid[.]fdroid_[0-9]+[.]apk$")) and
     (.file.sha256 | test("^[0-9a-f]{64}$")) and
